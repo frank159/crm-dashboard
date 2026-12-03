@@ -44,7 +44,7 @@ export function LoginForm({ destino }: { destino: string }) {
     "focus:border-azul focus:shadow-azul";
 
   return (
-    <motion.form onSubmit={enviar} animate={controles} noValidate className="space-y-5">
+    <motion.form onSubmit={enviar} animate={controles} noValidate className="space-y-5" aria-busy={enviando}>
       <div className="space-y-1.5">
         <label htmlFor="email" className="block text-sm font-semibold">
           E-mail
@@ -99,10 +99,12 @@ export function LoginForm({ destino }: { destino: string }) {
       <button
         type="submit"
         disabled={enviando || !email || !senha}
-        className="w-full border-2 border-tinta bg-tinta px-4 py-3 text-base font-bold text-papel shadow-escarlate transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-3 border-2 border-tinta bg-tinta px-4 py-3 text-base font-bold text-papel shadow-escarlate transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {enviando ? "Entrando…" : "Entrar"}
+        {enviando && <span className="h-4 w-4 animate-spin rounded-full border-2 border-papel/40 border-t-papel" aria-hidden="true" />}
+        {enviando ? "Validando acesso e carregando o CRM…" : "Entrar"}
       </button>
+      {enviando && <p role="status" aria-live="polite" className="text-center text-xs text-suave">Estamos aguardando a confirmação do servidor e preparando sua área de trabalho.</p>}
     </motion.form>
   );
 }

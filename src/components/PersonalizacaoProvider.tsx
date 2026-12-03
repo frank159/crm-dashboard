@@ -15,6 +15,8 @@ type ContextoPersonalizacao = {
   atualizar: (alteracoes: AlteracoesPersonalizacao) => void;
   restaurar: () => void;
   pronto: boolean;
+  erroPersistencia: string | null;
+  avisoLeitura: string | null;
 };
 
 const Contexto = createContext<ContextoPersonalizacao | null>(null);
@@ -22,13 +24,15 @@ const Contexto = createContext<ContextoPersonalizacao | null>(null);
 export function PersonalizacaoProvider({ children }: { children: React.ReactNode }) {
   const [personalizacao, setPersonalizacao] = useState(PERSONALIZACAO_PADRAO);
   const [pronto, setPronto] = useState(false);
+  const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
+  const [avisoLeitura, setAvisoLeitura] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       const salva = window.localStorage.getItem(CHAVE_PERSONALIZACAO);
       if (salva) setPersonalizacao(validarPersonalizacao(JSON.parse(salva)));
     } catch {
-      // O CRM continua funcional mesmo quando o navegador bloqueia o armazenamento local.
+      setAvisoLeitura("O navegador não permitiu ler a personalização anterior. A identidade visual pode ter voltado ao padrão neste dispositivo.");
     } finally {
       setPronto(true);
     }
@@ -49,8 +53,10 @@ export function PersonalizacaoProvider({ children }: { children: React.ReactNode
     raiz.style.setProperty("--verde", cores.verde);
     try {
       window.localStorage.setItem(CHAVE_PERSONALIZACAO, JSON.stringify(personalizacao));
+      setErroPersistencia(null);
     } catch {
-      // Pode ocorrer quando a cota local está cheia (por exemplo, imagens grandes).
+      // A interface não deve afirmar que uma alteração foi persistida se a cota/armazenamento falhar.
+      setErroPersistencia("Não foi possível salvar a personalização neste navegador. Remova imagens maiores ou libere espaço no armazenamento do site e tente novamente.");
     }
   }, [personalizacao, pronto]);
 
@@ -59,7 +65,9 @@ export function PersonalizacaoProvider({ children }: { children: React.ReactNode
     atualizar: (alteracoes) => setPersonalizacao((atual) => validarPersonalizacao({ ...atual, ...alteracoes, cores: { ...atual.cores, ...alteracoes.cores } })),
     restaurar: () => setPersonalizacao(PERSONALIZACAO_PADRAO),
     pronto,
-  }), [personalizacao, pronto]);
+    erroPersistencia,
+    avisoLeitura,
+  }), [personalizacao, pronto, erroPersistencia, avisoLeitura]);
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

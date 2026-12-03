@@ -57,6 +57,13 @@ export const TELAS: Tela[] = [
     rotas: ["GET /contatos", "GET/PATCH/DELETE /contatos/{id}"],
   },
   {
+    slug: "auditoria",
+    nome: "Auditoria",
+    grupo: "gestao",
+    resumo: "Histórico de atribuições, alterações, acessos e operações sensíveis, com ator, data, valores anteriores e novos.",
+    rotas: ["GET /auditoria"],
+  },
+  {
     slug: "configuracoes",
     nome: "Configurações",
     grupo: "cadastros",

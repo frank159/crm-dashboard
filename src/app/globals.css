@@ -100,3 +100,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .botao-principal, .botao-secundario { transition: none; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin, .animate-pulse { animation: none !important; }
+}

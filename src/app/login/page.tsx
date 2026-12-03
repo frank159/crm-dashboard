@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LoginBrandPanel } from "@/components/LoginBrandPanel";
 import { LoginForm } from "@/components/LoginForm";
 
@@ -23,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <h1 className="largo mb-2 text-4xl font-extrabold">Entrar</h1>
           <p className="mb-8 text-suave">Use o e-mail e a senha da sua conta na equipe.</p>
           <LoginForm destino={destinoSeguro(next)} />
-          <p className="mt-8 text-sm text-suave">Esqueceu a senha? Peça a quem administra o CRM para redefinir.</p>
+          <p className="mt-8 text-sm text-suave">Esqueceu a senha? <Link href="/esqueci-senha" className="font-semibold text-azul underline">Solicite um link de recuperação</Link>.</p>
         </div>
       </section>
     </main>

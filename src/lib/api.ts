@@ -7,7 +7,7 @@ export type Resultado<T> =
   | { ok: true; data: T }
   | { ok: false; status: number; mensagem: string };
 
-export type Usuario = { id: number; nome: string; email: string };
+export type Usuario = { id: number; nome: string; email: string; papel: "admin" | "coordenador" | "marketing" | "atendente" };
 export type Eu = { metodo: "jwt" | "api_key"; usuario: Usuario | null };
 
 export type Resumo = {

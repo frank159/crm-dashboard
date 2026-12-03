@@ -19,7 +19,7 @@ function aindaValido(token?: string): boolean {
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const logado = aindaValido(req.cookies.get(COOKIE)?.value);
-  const rotaLivre = pathname === "/login" || pathname.startsWith("/api/auth/");
+  const rotaLivre = pathname === "/login" || pathname === "/esqueci-senha" || pathname === "/ativar-conta" || pathname === "/redefinir-senha" || pathname.startsWith("/api/auth/");
 
   if (!logado && !rotaLivre) {
     if (pathname.startsWith("/api/")) {

@@ -7,7 +7,10 @@ import { dataBR, primeiroNome } from "@/lib/formatar";
 export const metadata: Metadata = { title: "Visão geral" };
 
 export default async function VisaoGeral() {
-  const [eu, resumo] = await Promise.all([getEu(), api<Resumo>("/relatorios/resumo")]);
+  const eu = await getEu();
+  if (!eu.ok && eu.status === 401) redirect("/api/auth/logout");
+  if (eu.ok && eu.data.usuario?.papel === "atendente") redirect("/agenda");
+  const resumo = await api<Resumo>("/relatorios/resumo");
   if (!resumo.ok && resumo.status === 401) redirect("/api/auth/logout");
 
   const nome = eu.ok && eu.data.usuario ? primeiroNome(eu.data.usuario.nome) : "";
