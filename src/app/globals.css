@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Identidade inicial baseada na paleta do Guará Estúdio.
+  O PersonalizacaoProvider substitui estas variáveis quando o cliente personaliza o CRM.
+*/
+:root {
+  --papel: #fafadc;
+  --superficie: #fffdf0;
+  --tinta: #171717;
+  --tinta-suave: #5a7a8a;
+  --escarlate: #8b0000; /* cor de destaque e de alerta */
+  --azul: #5a7a8a;      /* foco, links e informação */
+  --verde: #28734d;     /* positivo (ganhos, conversão) */
+}
+
+html,
+body {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+body {
+  font-feature-settings: "tnum" 1; /* números alinhados em colunas */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos usam a versão larga da fonte (eixo de largura do Archivo). */
+.largo {
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Carimbo: só o anel de texto gira. */
+.carimbo-gira {
+  transform-origin: 180px 180px;
+  animation: carimbo-gira 48s linear infinite;
+}
+@keyframes carimbo-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carimbo-gira {
+    animation: none;
+  }
+}
+
+/* Controles reutilizados nas telas operacionais do CRM. */
+.botao-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+.botao-principal:hover:not(:disabled) { transform: translateY(-2px); }
+.botao-principal:disabled { cursor: not-allowed; opacity: 0.55; }
+.botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--tinta);
+  background: var(--superficie);
+  color: var(--tinta);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.botao-secundario:hover:not(:disabled) { background: var(--tinta); color: var(--papel); }
+.botao-secundario:disabled { cursor: not-allowed; opacity: 0.5; }
+.bloco-campo { display: flex; min-width: 0; flex-direction: column; gap: 0.4rem; }
+.bloco-campo > span { font-size: 0.875rem; font-weight: 700; }
+.campo-crm {
+  width: 100%;
+  min-width: 0;
+  border: 2px solid var(--tinta);
+  background: var(--superficie);
+  color: var(--tinta);
+  padding: 0.65rem 0.75rem;
+  outline: none;
+}
+.campo-crm:focus { border-color: var(--azul); box-shadow: 3px 3px 0 var(--azul); }
+.campo-crm::placeholder { color: var(--tinta-suave); opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .botao-principal, .botao-secundario { transition: none; }
+}
